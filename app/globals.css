@@ -2,26 +2,176 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Light mode (default) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg-base: #f5f4f0;
+  --color-bg-surface: #e8e7e2;
+  --color-text-warm: #1a1a18;
+  --color-muted: #8a8a86;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark mode */
+html.dark {
+  --color-bg-base: #0d0d0d;
+  --color-bg-surface: #161616;
+  --color-text-warm: #f0eee6;
+  --color-muted: #4a4a46;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-warm);
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes drainDot {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes fillDot {
+  0% {
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scorePop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes levelUpIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+}
+
+@keyframes multiplierIn {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes dangerPulse {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+
+.animate-shake {
+  animation: shake 0.35s ease;
+}
+
+.animate-fill-dot {
+  animation: fillDot 0.2s ease forwards;
+}
+
+.animate-drain-dot {
+  animation: drainDot 0.15s ease forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.15s ease forwards;
+}
+
+.animate-score-pop {
+  animation: scorePop 0.25s ease;
+}
+
+.animate-level-up {
+  animation: levelUpIn 1.6s ease forwards;
+}
+
+.animate-multiplier-in {
+  animation: multiplierIn 0.2s ease forwards;
+}
+
+.animate-danger-pulse {
+  animation: dangerPulse 0.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shake,
+  .animate-fill-dot,
+  .animate-drain-dot,
+  .animate-slide-in-right,
+  .animate-score-pop,
+  .animate-level-up,
+  .animate-multiplier-in,
+  .animate-danger-pulse {
+    animation: none;
   }
 }
