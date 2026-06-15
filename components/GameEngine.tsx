@@ -81,7 +81,7 @@ function reducer(state: GameState, action: GameAction): GameState {
     case "TICK": {
       const next = state.timeRemaining - 1;
       if (next <= 0) {
-        return { ...state, timeRemaining: 0, phase: "finished" };
+        return { ...state, timeRemaining: 0, phase: "finished", levelUpTier: null };
       }
       return { ...state, timeRemaining: next };
     }
@@ -295,8 +295,8 @@ export default function GameEngine() {
         <TimerBar timeRemaining={state.timeRemaining} totalSeconds={duration} />
       )}
 
-      {/* Level-up overlay */}
-      {state.levelUpTier && (
+      {/* Level-up overlay — only during active play */}
+      {state.phase === "playing" && state.levelUpTier && (
         <LevelUpOverlay tier={state.levelUpTier} animKey={levelUpKey} />
       )}
 
