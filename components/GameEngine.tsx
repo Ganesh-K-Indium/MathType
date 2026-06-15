@@ -343,7 +343,7 @@ export default function GameEngine() {
         </div>
       )}
 
-      <div className="flex flex-col items-center justify-center flex-1 gap-10 px-4">
+      <div className="flex flex-col items-center justify-center flex-1 gap-6 sm:gap-10 px-4 py-20 sm:py-16 overflow-y-auto">
         {state.phase === "idle" && (
           <StartScreen
             highScore={highScore}
@@ -361,6 +361,7 @@ export default function GameEngine() {
               problemKey={state.stats.correct}
             />
             <AnswerInput
+              resetKey={state.stats.correct}
               answer={state.problem.answer}
               onCorrect={handleCorrect}
               onWrong={handleWrong}

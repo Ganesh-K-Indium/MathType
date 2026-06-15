@@ -23,7 +23,7 @@ export default function ProblemDisplay({
   return (
     <div
       key={problemKey}
-      className={`font-mono font-medium tabular-nums text-[72px] leading-none select-none transition-colors duration-100 animate-slide-in-right ${colorClass} ${shakeClass}`}
+      className={`font-mono font-medium tabular-nums text-[48px] sm:text-[60px] lg:text-[72px] leading-none select-none transition-colors duration-100 animate-slide-in-right ${colorClass} ${shakeClass}`}
       aria-live="polite"
       aria-label={`Problem: ${display}`}
     >
